@@ -299,6 +299,11 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml \
     frameworks/native/data/etc/android.software.midi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.midi.xml
 
+# --- Touchscreen: the panel is landscape in a portrait tablet; this turns
+# touch to match the picture, which SurfaceFlinger turns (idc/) ---
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/idc/Synaptics_s5807.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/Synaptics_s5807.idc
+
 # --- Sensors: the SLPI's accelerometer, gyroscope, magnetometer and light
 # sensor (IIO devices of the kernel's qcom_smgr) through AOSP's AIDL
 # multihal and our IIO sub-HAL (hal/sensors/) ---
